@@ -38,10 +38,54 @@ node tools/t-views.js    # kartu analisis jawaban per nomor
 node tools/t-compare.js  # perbandingan LJK 2 siswa
 node tools/t-legacy.js   # data lama tanpa pemisah "-" tetap terbaca
 node tools/t-pdfsrc.js   # ekspor PDF & penjaga "jawaban belum lengkap"
+node tools/t-counts.js   # input jumlah soal PG & uraian di halaman kunci
+node tools/t-sync.js     # unduhan otomatis mati + kartu sinkron antar perangkat
 ```
 
 Catatan: `Not implemented: navigation to another Document` dan peringatan
 `chart width/height` berasal dari jsdom, bukan dari aplikasi.
+
+## Tanpa unduhan otomatis
+
+Sejak versi ini aplikasi **tidak lagi mengunduh file .json sendiri** setiap kali
+dibuka (dulu memicu "Auto_Backup_24Jam_...json" di folder Download). Cadangan
+lokal tetap dibuat diam-diam di `localStorage` (`sdn04_auto_backup`) setiap 5
+menit, dan file cadangan hanya diunduh kalau tombol unduh ditekan sendiri.
+
+## Sinkron nilai antar perangkat
+
+Tab **⚙ Impor/Ekspor & Cadangan** punya kartu **🔄 Sinkron Nilai Antar Perangkat**:
+
+1. Di perangkat pertama (mis. laptop), klik **⬆️ Simpan ke Drive** — data siswa,
+   nilai, kunci, dan jumlah soal dikirim ke akun Google guru sebagai satu file
+   tetap bernama `SDN04_DATA_KELAS.json` (file ditimpa, tidak menumpuk).
+2. Di perangkat lain (mis. HP), buka aplikasi yang sama, klik **Login Google**
+   dengan **akun yang sama**, lalu **⬇️ Muat dari Drive**.
+
+Data yang dikirim: daftar siswa, seluruh rekaman nilai, kunci jawaban, bank kunci,
+serta jumlah soal PG/uraian. Karena memakai `drive.file`, aplikasi hanya bisa
+melihat file yang dibuatnya sendiri. Pakai kata sandi akun Google yang kuat —
+siapa pun yang bisa login ke akun itu bisa membuka data nilai.
+
+## Jumlah soal per kelas
+
+Di kartu **🗝 Kelola Kunci Jawaban** ada kotak **📝 Jumlah Soal Satu Kelas** berisi
+dua kolom isian:
+
+* **Jumlah Soal PG** — 1 sampai 100 butir. Menentukan panjang kunci, jumlah kolom
+  "PER NOMOR", target penghitung "Terisi: n / N nomor", dan pembagi nilai PG.
+* **Jumlah Soal Uraian** — 0 sampai 20 butir. Setiap butir uraian bernilai
+  maksimal 3 poin, jadi total bobot = jumlah PG + 3 × jumlah uraian (tertulis
+  di sebelah judul kotak).
+
+Tombol **⚡ Simpan Jumlah Soal** menyimpan keduanya ke `localStorage`
+(`sdn04_pengaturan` = `{pg, uraian}`) sehingga tetap terpakai setelah aplikasi
+dibuka ulang. Kotak yang sama juga tersedia pada tab ⚙ Pengaturan; nilai `0`
+pada kolom uraian kini benar-benar dipulihkan (sebelumnya `0` diabaikan karena
+dianggap kosong).
+
+Contoh: PG 25 + uraian 5 → nilai maksimal 25 + 15 = **40 poin**; siswa dengan
+25 PG benar dan skor uraian 12 mendapat (25 + 12) / 40 × 100 = 92,5.
 
 ## Format penyimpanan jawaban
 
@@ -72,11 +116,11 @@ B-A-C-D-B-ABC-C-D-B-A-C-B-B-A-AB-D-B-A-C-D-B-A-C-D-B-A-ABCDE-D-B-A
 ## Tautan
 
 * Aplikasi online: <https://koreksi-ljk-sdn-klumprit-04.vercel.app>
-* Berkas `index.html`: <https://github.com/Putra1996/Sistem_Koreksi_LJK_SDN_Klumprit04/blob/arena/ac2bd619-sistem-koreksi-ljk-sdn-klumpri/index.html>
-* Unduh langsung: <https://github.com/Putra1996/Sistem_Koreksi_LJK_SDN_Klumprit04/raw/arena/ac2bd619-sistem-koreksi-ljk-sdn-klumpri/index.html>
+* Berkas `index.html`: <https://github.com/Putra1996/Sistem_Koreksi_LJK_SDN_Klumprit04/blob/arena/9866734f-sistem-koreksi-ljk-sdn-klumpri/index.html>
+* Unduh langsung: <https://github.com/Putra1996/Sistem_Koreksi_LJK_SDN_Klumprit04/raw/arena/9866734f-sistem-koreksi-ljk-sdn-klumpri/index.html>
 
 Deploy memakai Vercel (proyek `koreksi-ljk-sdn-klumprit-04`, branch
-`arena/ac2bd619-sistem-koreksi-ljk-sdn-klumpri`) dengan `vercel.json` statis:
+`arena/9866734f-sistem-koreksi-ljk-sdn-klumpri`) dengan `vercel.json` statis:
 `outputDirectory: "."`, tanpa build & install command. Integrasi git Vercel
 untuk proyek ini disetel *no automatic deployment*, jadi setelah push perlu
 deploy ulang manual dari dashboard Vercel (atau lewat API).
