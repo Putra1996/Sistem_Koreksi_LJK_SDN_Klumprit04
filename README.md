@@ -40,10 +40,56 @@ node tools/t-legacy.js   # data lama tanpa pemisah "-" tetap terbaca
 node tools/t-pdfsrc.js   # ekspor PDF & penjaga "jawaban belum lengkap"
 node tools/t-counts.js   # input jumlah soal PG & uraian di halaman kunci
 node tools/t-sync.js     # unduhan otomatis mati + kartu sinkron antar perangkat
+node tools/t-guard.js    # banner cadangan tidak menutupi layar + penjaga error
+node tools/t-blank.js    # data rusak/kosong tetap menampilkan dashboard
+node tools/check-strict.js  # tidak ada assignment implisit (penyebab layar putih di browser)
 ```
 
 Catatan: `Not implemented: navigation to another Document` dan peringatan
 `chart width/height` berasal dari jsdom, bukan dari aplikasi.
+
+## Anti layar putih
+
+Beberapa penyebab layar putih kosong sudah ditutup:
+
+- **Data rusak/kosong** (`sdn04_nilai`, `sdn04_siswa`, `sdn04_pengaturan`, JSON
+  tidak valid) dibersihkan saat dibuka, bukan dibiarkan membuat React gagal
+  render. `Total Siswa` dan daftar siswa kini tetap tampil.
+- **Penjaga error**: kalau ada bagian tampilan yang gagal dirender, muncul panel
+  "Tampilan gagal dimuat" dengan tombol *Muat Ulang* dan *Bersihkan Data Lokal*,
+  bukan halaman kosong.
+- **Panel darurat** (12 detik): kalau skrip utama lambat/gagal dimuat (internet
+  lambat, CDN diblokir), muncul pesan + tombol muat ulang di dalam halaman.
+- **Banner cadangan** tidak lagi muncul terus-menerus di atas dashboard; data
+  dari cadangan otomatis hanya dipulihkan bila data utama kosong, tanpa reload.
+- **Grafik distribusi nilai** memakai grafik batang CSS, tidak lagi bergantung
+  pada `ResizeObserver` (penyebab `width(-1)/height(-1)` di WebView lama).
+- **Mode tanpa penyimpanan terdeteksi**: berkas `index.html` yang dibuka langsung
+  (klik dua kali, alamat `file://`) atau mode privat tidak mengizinkan
+  `localStorage`/`sessionStorage` — dulu ini membuat seluruh halaman putih. Kini
+  aplikasi memakai penyimpanan sementara di memori dan menampilkan peringatan
+  agar guru mengunduh cadangan JSON.
+- **Berkas hasil "Unduh File HTML Utama"** diubah menjadi skrip biasa (bukan
+  `type="module"` yang diblokir di `file://`) sehingga tetap tampil saat dibuka
+  offline tanpa server.
+
+## Riwayat perbaikan layar putih
+
+Dua bug nyata yang sudah diperbaiki (keduanya membuat halaman benar-benar kosong):
+
+1. **`SdToken is not defined`** — fungsi sinkron Google Drive ditulis sebagai
+   `SdToken=async()=>{...}` (tanpa `var`). Di jsdom (non-strict) ini lolos, tetapi
+   berkas modul ES di browser berjalan **strict mode**, sehingga seluruh skrip
+   berhenti dengan `ReferenceError` sebelum React menggambar apa pun. Sekarang
+   memakai `var` dan dijaga oleh `node tools/check-strict.js` (acorn: mencari
+   assignment implisit).
+2. **Penyimpanan diblokir** — `WebkitUserdata`/mode privat/`file://` membuat
+   `localStorage`/`sessionStorage` melempar `SecurityError` saat React membaca
+   tema. Aplikasi kini memasang penyimpanan sementara di memori dan tetap tampil.
+
+Selain itu ada jaring pengaman: penjaga error React (panel "Tampilan gagal
+dimuat" + pesan error), panel darurat setelah 12 detik, serta grafis batang CSS
+pengganti donat recharts.
 
 ## Tanpa unduhan otomatis
 
@@ -51,6 +97,45 @@ Sejak versi ini aplikasi **tidak lagi mengunduh file .json sendiri** setiap kali
 dibuka (dulu memicu "Auto_Backup_24Jam_...json" di folder Download). Cadangan
 lokal tetap dibuat diam-diam di `localStorage` (`sdn04_auto_backup`) setiap 5
 menit, dan file cadangan hanya diunduh kalau tombol unduh ditekan sendiri.
+
+## Server sekolah sendiri (Firebase Firestore)
+
+Tab **⚙ Impor/Ekspor & Cadangan** → kartu Google Cloud Workspace punya blok
+**🏫 Server Sekolah**:
+
+- **🆕 Kode Baru** membuat kode kelas (`SDN04-XXXXXX`) yang disimpan di perangkat.
+- **📡 Deteksi Server** memeriksa Firestore bisa dijangkau + login Google aktif.
+- **⬆️ Unggah ke Server** menyimpan siswa, nilai, kunci, pengaturan, bank soal ke
+  dokumen `sdn04_kelas/{kode}`.
+- **⬇️ Unduh dari Server** mengambil data kelas di perangkat lain.
+- Kolom **Gabung** untuk memakai kode kelas milik guru lain.
+
+Tidak ada kredensial tulis di dalam aplikasi: penyimpanan memakai ID token
+Google dari login yang sudah ada, dan hak tulis diatur oleh `firestore.rules`
+(hanya email guru terdaftar). Langkah pengaturan Firestore ada di
+[`SERVER.md`](SERVER.md). Tanpa kode kelas, aplikasi tetap berjalan luring
+seperti sebelumnya; sinkron Google Drive tidak berubah.
+
+## Data yang dihapus tidak kembali saat refresh
+
+Sebelumnya, daftar siswa yang sudah dikosongkan muncul lagi setelah halaman
+dimuat ulang. Penyebabnya dua hal di bundel lama:
+
+1. `<script id="sdn04-embedded-state">` (snapshot 151 siswa dari berkas ekspor
+   awal) disalin ke `localStorage` pada setiap kali halaman dimuat, tanpa syarat.
+2. Pemulih cadangan otomatis (`sdn04_auto_backup`) ikut mengembalikan data saat
+   daftar siswa kosong — termasuk saat dikosongkan dengan sengaja.
+
+Perbaikan (`tools/blocks/097-data-delete.js`):
+
+- Snapshot tertanam hanya dipakai **sekali** (`sdn04_embedded_used`), dan hanya
+  bila perangkat belum punya `sdn04_siswa`/`sdn04_nilai` sama sekali (perangkat
+  baru). Setelah itu ia tidak pernah menimpa apa pun.
+- Cadangan otomatis hanya dipulihkan pada perangkat baru yang belum punya kunci
+  data; bila `sdn04_siswa`/`sdn04_nilai` ada (termasuk berisi `[]`), tidak
+  dipulihkan.
+- Uji: `tools/t-delete.js` (hapus lewat UI → refresh → tetap kosong; perangkat
+  baru tetap dapat 151 siswa).
 
 ## Sinkron nilai antar perangkat
 

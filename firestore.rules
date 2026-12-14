@@ -1,0 +1,27 @@
+rules_version = '2';
+// Aturan keamanan Firestore untuk "Server Sekolah" SDN Klumprit 04.
+// Aplikasi memakai logika sinkron (kode kelas + dokumen per kelas).
+// Hanya akun guru yang terdaftar di daftar email di bawah yang boleh
+// membaca dan menulis data kelas; perangkat lain tetap memakai data lokal.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function guru() {
+      return request.auth != null && request.auth.token.email in [
+        // GANTI dengan email Google akun guru yang dipakai di aplikasi:
+        "guru1@sdnklumprit04.sch.id",
+        "guru2@sdnklumprit04.sch.id"
+      ];
+    }
+
+    match /sdn04_kelas/{kodeKelas} {
+      allow get, list, create, update: if guru();
+      allow delete: if false; // hapus hanya lewat konsol Firebase
+    }
+
+    // Semua koleksi lain tertutup.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
