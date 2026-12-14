@@ -23,6 +23,25 @@ const btn = (d, re) => Array.from(d.querySelectorAll('button')).find((b) => re.t
   log('helper kode KELAS       :', /sdn04-kelas-/.test(src.replace(/\\/g, '')) || /SDN04_KODE/.test(src));
   log('endpoint Firestore REST :', /firestore\.googleapis\.com/.test(src));
   log('cakupan Drive tetap ada  :', /SDN04_DRIVE_NAME/.test(src));
+
+  // interaksi: Kode Baru -> kode muncul & tersimpan di localStorage
+  const kodeBaru = btn(d, /Kode Baru/);
+  click(w, kodeBaru);
+  await wait(400);
+  const kode = w.localStorage.getItem('sdn04_server_kode') || '';
+  log('tombol Kode Baru         :', /^SDN04-[A-Z0-9]{6}$/.test(kode));
+  log('kode tampil di kartu     :', txt(d.getElementById('root')).includes(kode));
+  // Gabung kode guru lain
+  const inp = d.querySelector('input[placeholder="Kode dari guru lain"]');
+  if (inp) {
+    const setter = Object.getOwnPropertyDescriptor(w.HTMLInputElement.prototype, 'value').set;
+    setter.call(inp, 'ab12cd');
+    inp.dispatchEvent(new w.Event('input', { bubbles: true }));
+    await wait(200);
+    click(w, Array.from(d.querySelectorAll('button')).find((b) => /^Gabung$/.test(txt(b))));
+    await wait(300);
+    log('Gabung kode guru lain    :', w.localStorage.getItem('sdn04_server_kode') === 'SDN04-AB12CD');
+  } else log('Gabung kode guru lain    :', false);
   process.stdout.write(out.join('\n') + '\n');
   process.exit(out.some((l) => /: false/.test(l)) ? 1 : 0);
 })();
