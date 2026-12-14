@@ -2531,7 +2531,7 @@ class __Sdn04Guard extends T.Component{
   constructor(p){super(p),this.state={err:null}}
   static getDerivedStateFromError(p){return {err:p}}
   componentDidCatch(p,q){try{console.error("[SDN04] render crash:",p,q&&q.componentStack)}catch(e){}}
-  render(){return this.state.err?g.jsx(__Sdn04Crash,{}):this.props.children}
+  render(){return this.state.err?g.jsx(__Sdn04Crash,{err:this.state.err}):this.props.children}
 }
 qq.createRoot(document.getElementById("root")).render(g.jsx(__Sdn04Guard,{children:g.jsx(T.StrictMode,{children:g.jsx(YDe,{})})}));export{$n as _,JDe as c,dR as g};
 </script>
