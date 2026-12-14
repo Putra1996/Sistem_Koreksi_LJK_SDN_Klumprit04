@@ -1,0 +1,25 @@
+{
+  "name": "sistem_koreksi_ljk_sdn_klumprit04",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Putra1996/Sistem_Koreksi_LJK_SDN_Klumprit04.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Putra1996/Sistem_Koreksi_LJK_SDN_Klumprit04/issues"
+  },
+  "homepage": "https://github.com/Putra1996/Sistem_Koreksi_LJK_SDN_Klumprit04#readme",
+  "dependencies": {
+    "acorn": "^8.19.2",
+    "acorn-walk": "^8.3.5",
+    "jsdom": "^31.3.0"
+  }
+}
