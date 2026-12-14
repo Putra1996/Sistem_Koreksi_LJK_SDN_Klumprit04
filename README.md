@@ -42,6 +42,8 @@ node tools/t-counts.js   # input jumlah soal PG & uraian di halaman kunci
 node tools/t-sync.js     # unduhan otomatis mati + kartu sinkron antar perangkat
 node tools/t-guard.js    # banner cadangan tidak menutupi layar + penjaga error
 node tools/t-blank.js    # data rusak/kosong tetap menampilkan dashboard
+node tools/t-delete.js   # siswa terhapus tidak kembali; incognito mulai kosong
+node tools/t-embed.js    # snapshot tertanam di index.html harus kosong
 node tools/check-strict.js  # tidak ada assignment implisit (penyebab layar putih di browser)
 ```
 
@@ -134,8 +136,14 @@ Perbaikan (`tools/blocks/097-data-delete.js`):
 - Cadangan otomatis hanya dipulihkan pada perangkat baru yang belum punya kunci
   data; bila `sdn04_siswa`/`sdn04_nilai` ada (termasuk berisi `[]`), tidak
   dipulihkan.
+- Snapshot tertanam `<script id="sdn04-embedded-state">` di **index.html sudah
+  dikosongkan** (`siswa: []`, `nilai: []`, `kunci: ""`) memakai
+  `node tools/blank-embed.js`. Jadi mode incognito, HP siswa, atau perangkat lain
+  mulai dari daftar kosong dan data hanya masuk lewat impor / unduh dari server /
+  Drive. Snapshot lama 151 siswa + kunci contoh tidak lagi ikut terbawa.
 - Uji: `tools/t-delete.js` (hapus lewat UI → refresh → tetap kosong; perangkat
-  baru tetap dapat 151 siswa).
+  baru / incognito mulai kosong) dan `tools/t-embed.js` (memeriksa isi snapshot
+  di `index.html` dan `tools/index.patched.html`).
 
 ## Sinkron nilai antar perangkat
 
