@@ -39,10 +39,33 @@ node tools/t-compare.js  # perbandingan LJK 2 siswa
 node tools/t-legacy.js   # data lama tanpa pemisah "-" tetap terbaca
 node tools/t-pdfsrc.js   # ekspor PDF & penjaga "jawaban belum lengkap"
 node tools/t-counts.js   # input jumlah soal PG & uraian di halaman kunci
+node tools/t-sync.js     # unduhan otomatis mati + kartu sinkron antar perangkat
 ```
 
 Catatan: `Not implemented: navigation to another Document` dan peringatan
 `chart width/height` berasal dari jsdom, bukan dari aplikasi.
+
+## Tanpa unduhan otomatis
+
+Sejak versi ini aplikasi **tidak lagi mengunduh file .json sendiri** setiap kali
+dibuka (dulu memicu "Auto_Backup_24Jam_...json" di folder Download). Cadangan
+lokal tetap dibuat diam-diam di `localStorage` (`sdn04_auto_backup`) setiap 5
+menit, dan file cadangan hanya diunduh kalau tombol unduh ditekan sendiri.
+
+## Sinkron nilai antar perangkat
+
+Tab **⚙ Impor/Ekspor & Cadangan** punya kartu **🔄 Sinkron Nilai Antar Perangkat**:
+
+1. Di perangkat pertama (mis. laptop), klik **⬆️ Simpan ke Drive** — data siswa,
+   nilai, kunci, dan jumlah soal dikirim ke akun Google guru sebagai satu file
+   tetap bernama `SDN04_DATA_KELAS.json` (file ditimpa, tidak menumpuk).
+2. Di perangkat lain (mis. HP), buka aplikasi yang sama, klik **Login Google**
+   dengan **akun yang sama**, lalu **⬇️ Muat dari Drive**.
+
+Data yang dikirim: daftar siswa, seluruh rekaman nilai, kunci jawaban, bank kunci,
+serta jumlah soal PG/uraian. Karena memakai `drive.file`, aplikasi hanya bisa
+melihat file yang dibuatnya sendiri. Pakai kata sandi akun Google yang kuat —
+siapa pun yang bisa login ke akun itu bisa membuka data nilai.
 
 ## Jumlah soal per kelas
 
