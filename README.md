@@ -73,6 +73,24 @@ Beberapa penyebab layar putih kosong sudah ditutup:
   `type="module"` yang diblokir di `file://`) sehingga tetap tampil saat dibuka
   offline tanpa server.
 
+## Riwayat perbaikan layar putih
+
+Dua bug nyata yang sudah diperbaiki (keduanya membuat halaman benar-benar kosong):
+
+1. **`SdToken is not defined`** — fungsi sinkron Google Drive ditulis sebagai
+   `SdToken=async()=>{...}` (tanpa `var`). Di jsdom (non-strict) ini lolos, tetapi
+   berkas modul ES di browser berjalan **strict mode**, sehingga seluruh skrip
+   berhenti dengan `ReferenceError` sebelum React menggambar apa pun. Sekarang
+   memakai `var` dan dijaga oleh `node tools/check-strict.js` (acorn: mencari
+   assignment implisit).
+2. **Penyimpanan diblokir** — `WebkitUserdata`/mode privat/`file://` membuat
+   `localStorage`/`sessionStorage` melempar `SecurityError` saat React membaca
+   tema. Aplikasi kini memasang penyimpanan sementara di memori dan tetap tampil.
+
+Selain itu ada jaring pengaman: penjaga error React (panel "Tampilan gagal
+dimuat" + pesan error), panel darurat setelah 12 detik, serta grafis batang CSS
+pengganti donat recharts.
+
 ## Tanpa unduhan otomatis
 
 Sejak versi ini aplikasi **tidak lagi mengunduh file .json sendiri** setiap kali
