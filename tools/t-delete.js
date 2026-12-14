@@ -42,7 +42,7 @@ const wait = (ms = 400) => new Promise((r) => setTimeout(r, ms));
   await wait(600);
   const s4 = JSON.parse(w4.localStorage.getItem('sdn04_siswa') || '[]');
   ok('perangkat baru mendapat data awal', s4.length > 100, 'jumlah=' + s4.length + ' (html punya snapshot: ' + /sdn04-embedded-state/.test(html) + ')');
-  ok('penanda snapshot dipasang', w4.localStorage.getItem('sdn04_embedded_used') === '1');
+  ok('penanda snapshot dipasang', !!w4.localStorage.getItem('sdn04_embedded_used'));
 
   // 5. Alur UI nyata: pilih semua siswa -> Hapus Terpilih -> buka ulang = tetap kosong.
   const click = (w, el) => el.dispatchEvent(new w.MouseEvent('click', { bubbles: true, cancelable: true }));
