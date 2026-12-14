@@ -44,6 +44,7 @@ node tools/t-guard.js    # banner cadangan tidak menutupi layar + penjaga error
 node tools/t-blank.js    # data rusak/kosong tetap menampilkan dashboard
 node tools/t-delete.js   # siswa terhapus tidak kembali; incognito mulai kosong
 node tools/t-embed.js    # snapshot tertanam di index.html harus kosong
+node tools/t-loginmsg.js # pesan login Google (termasuk auth/unauthorized-domain)
 node tools/check-strict.js  # tidak ada assignment implisit (penyebab layar putih di browser)
 ```
 
@@ -117,6 +118,16 @@ Google dari login yang sudah ada, dan hak tulis diatur oleh `firestore.rules`
 (hanya email guru terdaftar). Langkah pengaturan Firestore ada di
 [`SERVER.md`](SERVER.md). Tanpa kode kelas, aplikasi tetap berjalan luring
 seperti sebelumnya; sinkron Google Drive tidak berubah.
+
+## Login Google & `auth/unauthorized-domain`
+
+Login Google memakai Firebase Auth proyek `impactful-curve-v07pf`. Bila domain
+aplikasi belum terdaftar di **Firebase Console → Authentication → Settings →
+Authorized domains**, login gagal dengan `Firebase: Error
+(auth/unauthorized-domain)`. Aplikasi kini menjelaskan penyebabnya dan menyebut
+domain yang perlu didaftarkan (`tools/blocks/098-login-pesan.js`, uji
+`tools/t-loginmsg.js`). Daftar domain yang diizinkan saat ini bisa dibaca di
+`https://identitytoolkit.googleapis.com/v1/projects?key=AIzaSyBGeOYpt4qLXBTgcNqN2p38_PSABIJpekM`.
 
 ## Data yang dihapus tidak kembali saat refresh
 

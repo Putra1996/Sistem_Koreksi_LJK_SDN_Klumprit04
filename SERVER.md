@@ -4,6 +4,22 @@ Aplikasi ini **tidak menyimpan kredensial tulis** di dalam kode. Semua penyimpan
 ke "Server Sekolah" memakai login Google guru yang sudah ada di aplikasi, dan hak
 tulis diatur oleh aturan keamanan Firestore.
 
+## 0. Domain yang diizinkan (wajib untuk login Google)
+
+Login Google memakai Firebase Auth proyek `impactful-curve-v07pf`. Domain
+aplikasi harus terdaftar di **Firebase Console → Authentication → Settings →
+Authorized domains**:
+
+- `koreksi-ljk-sdn-klumprit-04.vercel.app` (produksi)
+- `localhost` (uji lokal, biasanya sudah ada)
+
+Daftar domain yang saat ini diizinkan bisa dilihat lewat API publik Firebase
+(pakai API key web yang memang ada di aplikasi):
+
+```
+https://identitytoolkit.googleapis.com/v1/projects?key=AIzaSyBGeOYpt4qLXBTgcNqN2p38_PSABIJpekM
+```
+
 ## 1. Siapkan Firestore
 
 1. Buka [Firebase Console](https://console.firebase.google.com/) → proyek yang
@@ -13,6 +29,9 @@ tulis diatur oleh aturan keamanan Firestore.
 3. **Authentication → Sign-in method** → aktifkan **Google**.
 4. **Authentication → Settings → Authorized domains** → tambahkan
    `koreksi-ljk-sdn-klumprit-04.vercel.app` (dan `localhost` bila uji lokal).
+   Tanpa langkah ini, login Google gagal dengan
+   `Firebase: Error (auth/unauthorized-domain)` dan aplikasi menampilkan pesan
+   yang menyebut domain mana yang harus didaftarkan.
 5. **Firestore → Rules** → tempel isi `firestore.rules` dari repo ini, ganti
    daftar email guru dengan email sebenarnya, lalu *Publish*.
 
