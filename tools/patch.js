@@ -39,7 +39,7 @@ const files = fs.readdirSync(dir).filter((f) => f.endsWith('.js')).sort();
 for (const f of files) {
   const code = fs.readFileSync(path.join(dir, f), 'utf8');
   try {
-    new Function('must', code)(must);
+    new Function('must', 'require', code)(must, require);
   } catch (e) {
     const where = (e.stack || '').split('\n')[1] || '';
     console.error(`block ${f} failed: ${e.message} ${where.trim()}`);

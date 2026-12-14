@@ -40,10 +40,29 @@ node tools/t-legacy.js   # data lama tanpa pemisah "-" tetap terbaca
 node tools/t-pdfsrc.js   # ekspor PDF & penjaga "jawaban belum lengkap"
 node tools/t-counts.js   # input jumlah soal PG & uraian di halaman kunci
 node tools/t-sync.js     # unduhan otomatis mati + kartu sinkron antar perangkat
+node tools/t-guard.js    # banner cadangan tidak menutupi layar + penjaga error
+node tools/t-blank.js    # data rusak/kosong tetap menampilkan dashboard
 ```
 
 Catatan: `Not implemented: navigation to another Document` dan peringatan
 `chart width/height` berasal dari jsdom, bukan dari aplikasi.
+
+## Anti layar putih
+
+Beberapa penyebab layar putih kosong sudah ditutup:
+
+- **Data rusak/kosong** (`sdn04_nilai`, `sdn04_siswa`, `sdn04_pengaturan`, JSON
+  tidak valid) dibersihkan saat dibuka, bukan dibiarkan membuat React gagal
+  render. `Total Siswa` dan daftar siswa kini tetap tampil.
+- **Penjaga error**: kalau ada bagian tampilan yang gagal dirender, muncul panel
+  "Tampilan gagal dimuat" dengan tombol *Muat Ulang* dan *Bersihkan Data Lokal*,
+  bukan halaman kosong.
+- **Panel darurat** (12 detik): kalau skrip utama lambat/gagal dimuat (internet
+  lambat, CDN diblokir), muncul pesan + tombol muat ulang di dalam halaman.
+- **Banner cadangan** tidak lagi muncul terus-menerus di atas dashboard; data
+  dari cadangan otomatis hanya dipulihkan bila data utama kosong, tanpa reload.
+- **Grafik distribusi nilai** memakai grafik batang CSS, tidak lagi bergantung
+  pada `ResizeObserver` (penyebab `width(-1)/height(-1)` di WebView lama).
 
 ## Tanpa unduhan otomatis
 
