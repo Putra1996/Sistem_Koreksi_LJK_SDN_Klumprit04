@@ -42,6 +42,7 @@ node tools/t-counts.js   # input jumlah soal PG & uraian di halaman kunci
 node tools/t-sync.js     # unduhan otomatis mati + kartu sinkron antar perangkat
 node tools/t-guard.js    # banner cadangan tidak menutupi layar + penjaga error
 node tools/t-blank.js    # data rusak/kosong tetap menampilkan dashboard
+node tools/check-strict.js  # tidak ada assignment implisit (penyebab layar putih di browser)
 ```
 
 Catatan: `Not implemented: navigation to another Document` dan peringatan
