@@ -173,23 +173,47 @@ siapa pun yang bisa login ke akun itu bisa membuka data nilai.
 
 ## Jumlah soal per kelas
 
-Di kartu **🗝 Kelola Kunci Jawaban** ada kotak **📝 Jumlah Soal Satu Kelas** berisi
-dua kolom isian:
+Setiap kelas (Kelas 1–6) punya komposisi ujian sendiri, jadi jumlah soal PG,
+jumlah soal uraian, dan **bobot per butir uraian** diatur terpisah per kelas.
+Pilih kelas aktif lewat daftar **Kelas** di kartu **⚙ Atur Jumlah Soal Aktif**
+(tab ⚙ Impor/Ekspor & Cadangan) atau lewat daftar **Simpan/Muat untuk Kelas**
+di kartu **🗝 Kelola Kunci Jawaban**. Saat memilih siswa di menu
+**✏ Koreksi & Nilai**, kelas aktif otomatis mengikuti kelas siswa tersebut.
+
+Di kartu **🗝 Kelola Kunci Jawaban** ada kotak **📝 Jumlah Soal Satu Kelas · Kelas N**
+berisi:
 
 * **Jumlah Soal PG** — 1 sampai 100 butir. Menentukan panjang kunci, jumlah kolom
   "PER NOMOR", target penghitung "Terisi: n / N nomor", dan pembagi nilai PG.
-* **Jumlah Soal Uraian** — 0 sampai 20 butir. Setiap butir uraian bernilai
-  maksimal 3 poin, jadi total bobot = jumlah PG + 3 × jumlah uraian (tertulis
-  di sebelah judul kotak).
+* **Jumlah Soal Uraian** — 0 sampai 20 butir.
+* **Bobot per butir uraian** — 1 sampai 100 poin (bawaan 3). Total bobot uraian =
+  bobot × jumlah uraian, dan nilai maksimal = jumlah PG + bobot × jumlah uraian
+  (tertulis di sebelah judul kotak dan di ringkasan tiap kelas pada tab ⚙).
 
-Tombol **⚡ Simpan Jumlah Soal** menyimpan keduanya ke `localStorage`
-(`sdn04_pengaturan` = `{pg, uraian}`) sehingga tetap terpakai setelah aplikasi
-dibuka ulang. Kotak yang sama juga tersedia pada tab ⚙ Pengaturan; nilai `0`
-pada kolom uraian kini benar-benar dipulihkan (sebelumnya `0` diabaikan karena
-dianggap kosong).
+Tombol **⚡ Simpan Jumlah Soal** (atau **⚡ Simpan Konfigurasi** di tab ⚙)
+menyimpan pengaturan kelas aktif ke `localStorage`:
 
-Contoh: PG 25 + uraian 5 → nilai maksimal 25 + 15 = **40 poin**; siswa dengan
-25 PG benar dan skor uraian 12 mendapat (25 + 12) / 40 × 100 = 92,5.
+```json
+{
+  "pg": 30, "uraian": 5, "bobot": 3,
+  "kelas": {
+    "Kelas 1": { "pg": 12, "uraian": 3, "bobot": 6 },
+    "Kelas 2": { "pg": 8,  "uraian": 2, "bobot": 5 }
+  }
+}
+```
+
+Data lama yang hanya berisi `{pg, uraian}` (satu kelas) tetap terbaca dan
+diterapkan ke semua kelas dengan bobot bawaan 3 poin/butir, jadi tidak ada
+pengaturan yang hilang setelah pembaruan. Nilai `0` pada kolom uraian tetap
+dipulihkan. Pengaturan per kelas ikut terkirim pada ekspor JSON, sinkron Drive,
+server sekolah, dan cadangan otomatis.
+
+Contoh: Kelas 4 diatur PG 25, uraian 5, bobot 4 → nilai maksimal
+25 + 5 × 4 = **45 poin**; siswa dengan 25 PG benar dan skor uraian 16 mendapat
+(25 + 16) / 45 × 100 = 91,1. Di menu Koreksi, tiap butir uraian punya kotak
+skor dan kotak maksimal yang mengikuti bobot kelas tersebut, jadi skor tiap
+butir bisa dirinci sampai bobot penuh.
 
 ## Format penyimpanan jawaban
 

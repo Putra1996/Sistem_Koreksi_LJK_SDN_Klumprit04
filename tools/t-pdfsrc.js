@@ -20,7 +20,7 @@ console.log('with 1 wrong: benar', m2.filter((x) => x === 'Benar').length, 'sala
 const src = fs.readFileSync('tools/index.patched.html', 'utf8');
 const tests = [
   ['save guard number-based', /const m=\[\];SDN04_SPLIT\(re,F\)\.forEach/],
-  ['pdf chip counts numbers', /jr\.jawabanSiswa\?SDN04_SPLIT\(jr\.jawabanSiswa,F\)\.filter/],
+  ['pdf chip counts numbers', /jr\.jawabanSiswa\?SDN04_SPLIT\(jr\.jawabanSiswa,(F|SdPgSiswa\(jr\.kelas\))\)\.filter/],
   ['pdf rows use SDN04_ROW', /qe=SDN04_ROW\(ye,Le\),Xe=SDN04_ROW\(Pe,Le\)/],
   ['pdf rows use SDN04_CHECK', /SDN04_CHECK\(Xe,qe\)&&\(Je="Benar"/],
   ['scan apply pad', /const m=SDN04_PAD\(SDN04_JOIN\(\$e\),F\)/],

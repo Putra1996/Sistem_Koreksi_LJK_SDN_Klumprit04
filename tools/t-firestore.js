@@ -35,7 +35,7 @@ const api = sandbox.api;
   ok('kode baru format SDN04-XXXXXX', /^SDN04-[A-Z2-9]{6}$/.test(kode), kode);
   ok('kode polos dinormalisasi', api.SDN04_KODE_POLOS(kode.toLowerCase()) === kode.slice(6), kode);
 
-  const rec = { aplikasi: 'SDN04-KLUMPRIT-04', versi: 1, kode, siswa: [{ nama: 'A', nisn: '1', kelas: 'Kelas 4' }], nilai: [{ nama: 'A', nilai: 88.5, mapel: 'IPAS', multi: ['C', 'D'] }], kunci: 'A-B', settings: { pg: 30, uraian: 5 }, bank: { mat: ['x'] } };
+  const rec = { aplikasi: 'SDN04-KLUMPRIT-04', versi: 1, kode, siswa: [{ nama: 'A', nisn: '1', kelas: 'Kelas 4' }], nilai: [{ nama: 'A', nilai: 88.5, mapel: 'IPAS', multi: ['C', 'D'] }], kunci: 'A-B', settings: { pg: 30, uraian: 5, bobot: 4, kelas: { 'Kelas 1': { pg: 30, uraian: 5, bobot: 4 } } }, bank: { mat: ['x'] } };
   const tulis = await api.SDN04_SRV_TULIS(kode, 'TOKEN', rec);
   ok('tulis POST dgn Authorization', calls[0].opts.method === 'POST' && calls[0].opts.headers.Authorization === 'Bearer TOKEN');
   ok('tulis tanpa apiKey di URL', !calls[0].url.includes('key='), calls[0].url);
@@ -46,7 +46,7 @@ const api = sandbox.api;
   ok('baca decode siswa', baca.siswa.length === 1 && baca.siswa[0].nama === 'A' && baca.siswa[0].kelas === 'Kelas 4');
   ok('baca decode nilai angka', baca.nilai[0].nilai === 88.5);
   ok('baca decode array multi', JSON.stringify(baca.nilai[0].multi) === '["C","D"]');
-  ok('baca decode settings', baca.settings.pg === 30 && baca.settings.uraian === 5);
+  ok('baca decode settings', baca.settings.pg === 30 && baca.settings.uraian === 5 && baca.settings.bobot === 4 && baca.settings.kelas['Kelas 1'].bobot === 4);
   ok('baca decode bank', JSON.stringify(baca.bank) === '{"mat":["x"]}');
   ok('waktu server terisi', baca.__waktu === '2026-12-13 04:05:06', baca.__waktu);
 
