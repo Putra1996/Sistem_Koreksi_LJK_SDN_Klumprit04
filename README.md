@@ -68,3 +68,14 @@ B-A-C-D-B-ABC-C-D-B-A-C-B-B-A-AB-D-B-A-C-D-B-A-C-D-B-A-ABCDE-D-B-A
 | `A dan C` | satu nomor berisi A+C |
 | `Semua benar` | A+B+C+D+E |
 | `1. B  6. A, B, C  11. C` | tempel langsung dari lembar kunci; nomor lain kosong |
+
+## Tautan
+
+* Aplikasi online: <https://koreksi-ljk-sdn-klumprit-04.vercel.app>
+* Berkas `index.html`: <https://github.com/Putra1996/Sistem_Koreksi_LJK_SDN_Klumprit04/blob/arena/ac2bd619-sistem-koreksi-ljk-sdn-klumpri/index.html>
+* Unduh langsung: <https://github.com/Putra1996/Sistem_Koreksi_LJK_SDN_Klumprit04/raw/arena/ac2bd619-sistem-koreksi-ljk-sdn-klumpri/index.html>
+
+Deploy memakai Vercel (proyek `koreksi-ljk-sdn-klumprit-04`, branch
+`arena/ac2bd619-sistem-koreksi-ljk-sdn-klumpri`, commit `76cba50`) dengan
+`vercel.json` statis: `outputDirectory: "."`, tanpa build & install command.
+Setiap push ke branch tersebut akan memicu deploy baru.
