@@ -24,7 +24,9 @@ const byText = (d, re) => Array.from(d.querySelectorAll('button')).filter((b) =>
   log('penjaga error terpasang :', /__Sdn04Guard/.test(src));
   log('panel darurat tersedia  :', /Tampilan gagal dimuat/.test(src));
   log('grafik batang (CSS)     :', /w-full h-44 flex items-end/.test(src));
-  log('donat recharts sisa     :', /g\.jsx\(iu,\{width:"100%"/.test(src));
+  log('penyimpanan aman       :', /__SDN04_SS_OK/.test(src));
+  log('file unduhan klasik    :', /function __sdn04Classic/.test(src));
+  log('sanitasi data          :', /__sdnNilai=function|__sdnNilai = function/.test(src));
   process.stdout.write(out.join('\n') + '\n');
   process.exit(0);
 })();

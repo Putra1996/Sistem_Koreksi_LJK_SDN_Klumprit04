@@ -63,6 +63,14 @@ Beberapa penyebab layar putih kosong sudah ditutup:
   dari cadangan otomatis hanya dipulihkan bila data utama kosong, tanpa reload.
 - **Grafik distribusi nilai** memakai grafik batang CSS, tidak lagi bergantung
   pada `ResizeObserver` (penyebab `width(-1)/height(-1)` di WebView lama).
+- **Mode tanpa penyimpanan terdeteksi**: berkas `index.html` yang dibuka langsung
+  (klik dua kali, alamat `file://`) atau mode privat tidak mengizinkan
+  `localStorage`/`sessionStorage` — dulu ini membuat seluruh halaman putih. Kini
+  aplikasi memakai penyimpanan sementara di memori dan menampilkan peringatan
+  agar guru mengunduh cadangan JSON.
+- **Berkas hasil "Unduh File HTML Utama"** diubah menjadi skrip biasa (bukan
+  `type="module"` yang diblokir di `file://`) sehingga tetap tampil saat dibuka
+  offline tanpa server.
 
 ## Tanpa unduhan otomatis
 
