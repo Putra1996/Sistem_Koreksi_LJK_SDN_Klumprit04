@@ -37,12 +37,12 @@ const wait = (ms = 400) => new Promise((r) => setTimeout(r, ms));
   ok('snapshot tertanam tidak menimpa setelah pernah dipakai',
     JSON.parse(w3.localStorage.getItem('sdn04_siswa') || '[]').length === 0);
 
-  // 4. Perangkat baru (storage benar-benar kosong) tetap mendapat data awal 151 siswa.
+  // 4. Perangkat baru (storage kosong / mode incognito) harus MULAI KOSONG.
+  //    Snapshot tertanam sudah dikosongkan (lihat tools/t-embed.js).
   const w4 = await boot(undefined, {}, { embed: true });
   await wait(600);
   const s4 = JSON.parse(w4.localStorage.getItem('sdn04_siswa') || '[]');
-  ok('perangkat baru mendapat data awal', s4.length > 100, 'jumlah=' + s4.length + ' (html punya snapshot: ' + /sdn04-embedded-state/.test(html) + ')');
-  ok('penanda snapshot dipasang', !!w4.localStorage.getItem('sdn04_embedded_used'));
+  ok('perangkat baru / incognito mulai kosong', s4.length === 0, 'jumlah=' + s4.length + ' (html punya snapshot: ' + /sdn04-embedded-state/.test(html) + ')');
 
   // 5. Alur UI nyata: pilih semua siswa -> Hapus Terpilih -> buka ulang = tetap kosong.
   const click = (w, el) => el.dispatchEvent(new w.MouseEvent('click', { bubbles: true, cancelable: true }));
