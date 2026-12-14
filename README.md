@@ -98,6 +98,24 @@ dibuka (dulu memicu "Auto_Backup_24Jam_...json" di folder Download). Cadangan
 lokal tetap dibuat diam-diam di `localStorage` (`sdn04_auto_backup`) setiap 5
 menit, dan file cadangan hanya diunduh kalau tombol unduh ditekan sendiri.
 
+## Server sekolah sendiri (Firebase Firestore)
+
+Tab **⚙ Impor/Ekspor & Cadangan** → kartu Google Cloud Workspace punya blok
+**🏫 Server Sekolah**:
+
+- **🆕 Kode Baru** membuat kode kelas (`SDN04-XXXXXX`) yang disimpan di perangkat.
+- **📡 Deteksi Server** memeriksa Firestore bisa dijangkau + login Google aktif.
+- **⬆️ Unggah ke Server** menyimpan siswa, nilai, kunci, pengaturan, bank soal ke
+  dokumen `sdn04_kelas/{kode}`.
+- **⬇️ Unduh dari Server** mengambil data kelas di perangkat lain.
+- Kolom **Gabung** untuk memakai kode kelas milik guru lain.
+
+Tidak ada kredensial tulis di dalam aplikasi: penyimpanan memakai ID token
+Google dari login yang sudah ada, dan hak tulis diatur oleh `firestore.rules`
+(hanya email guru terdaftar). Langkah pengaturan Firestore ada di
+[`SERVER.md`](SERVER.md). Tanpa kode kelas, aplikasi tetap berjalan luring
+seperti sebelumnya; sinkron Google Drive tidak berubah.
+
 ## Sinkron nilai antar perangkat
 
 Tab **⚙ Impor/Ekspor & Cadangan** punya kartu **🔄 Sinkron Nilai Antar Perangkat**:
