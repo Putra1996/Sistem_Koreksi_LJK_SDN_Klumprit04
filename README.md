@@ -76,6 +76,7 @@ B-A-C-D-B-ABC-C-D-B-A-C-B-B-A-AB-D-B-A-C-D-B-A-C-D-B-A-ABCDE-D-B-A
 * Unduh langsung: <https://github.com/Putra1996/Sistem_Koreksi_LJK_SDN_Klumprit04/raw/arena/ac2bd619-sistem-koreksi-ljk-sdn-klumpri/index.html>
 
 Deploy memakai Vercel (proyek `koreksi-ljk-sdn-klumprit-04`, branch
-`arena/ac2bd619-sistem-koreksi-ljk-sdn-klumpri`, commit `76cba50`) dengan
-`vercel.json` statis: `outputDirectory: "."`, tanpa build & install command.
-Setiap push ke branch tersebut akan memicu deploy baru.
+`arena/ac2bd619-sistem-koreksi-ljk-sdn-klumpri`) dengan `vercel.json` statis:
+`outputDirectory: "."`, tanpa build & install command. Integrasi git Vercel
+untuk proyek ini disetel *no automatic deployment*, jadi setelah push perlu
+deploy ulang manual dari dashboard Vercel (atau lewat API).

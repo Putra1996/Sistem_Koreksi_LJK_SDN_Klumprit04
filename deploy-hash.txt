@@ -1,4 +1,0 @@
-app: Koreksi LJK SDN Klumprit 04 (multi jawaban)
-index.html md5: 6d87e95ed74e9973f3b6c094cd941550
-index.html bytes: 2243980
-branch: arena/ac2bd619-sistem-koreksi-ljk-sdn-klumpri
