@@ -3,7 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const { JSDOM } = require('jsdom');
 
-module.exports = async function boot(file, seed) {
+module.exports = async function boot(file, seed, opts) {
   const target = path.resolve(__dirname, '..', file || 'tools/index.patched.html');
   const html = fs.readFileSync(target, 'utf8');
   const open = '<script type="module">';
@@ -11,7 +11,15 @@ module.exports = async function boot(file, seed) {
   const end = html.indexOf('</script>', start);
   const js = html.slice(start, end).replace(/export\{[^}]*\};?\s*$/, '');
 
-  const dom = new JSDOM('<!DOCTYPE html><html><body><div id="root"></div></body></html>', {
+  let shell = '<!DOCTYPE html><html><body><div id="root"></div></body></html>';
+  if (opts && opts.embed) {
+    // ada dua elemen ber-id sama di berkas: template ekspor (berisi ${D}) dan
+    // snapshot base64 yang sebenarnya. Ambil yang isinya base64 murni.
+    const all = html.match(/<script id="sdn04-embedded-state"[^>]*>[\s\S]*?<\/script>/g) || [];
+    const snap = all.find((x) => /^<script[^>]*>[A-Za-z0-9+/=\s]+<\/script>$/.test(x));
+    if (snap) shell = '<!DOCTYPE html><html><body><div id="root"></div>' + snap + '</body></html>';
+  }
+  const dom = new JSDOM(shell, {
     runScripts: 'outside-only',
     pretendToBeVisual: true,
     url: 'http://localhost/',

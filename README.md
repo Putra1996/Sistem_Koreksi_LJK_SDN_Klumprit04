@@ -116,6 +116,27 @@ Google dari login yang sudah ada, dan hak tulis diatur oleh `firestore.rules`
 [`SERVER.md`](SERVER.md). Tanpa kode kelas, aplikasi tetap berjalan luring
 seperti sebelumnya; sinkron Google Drive tidak berubah.
 
+## Data yang dihapus tidak kembali saat refresh
+
+Sebelumnya, daftar siswa yang sudah dikosongkan muncul lagi setelah halaman
+dimuat ulang. Penyebabnya dua hal di bundel lama:
+
+1. `<script id="sdn04-embedded-state">` (snapshot 151 siswa dari berkas ekspor
+   awal) disalin ke `localStorage` pada setiap kali halaman dimuat, tanpa syarat.
+2. Pemulih cadangan otomatis (`sdn04_auto_backup`) ikut mengembalikan data saat
+   daftar siswa kosong — termasuk saat dikosongkan dengan sengaja.
+
+Perbaikan (`tools/blocks/097-data-delete.js`):
+
+- Snapshot tertanam hanya dipakai **sekali** (`sdn04_embedded_used`), dan hanya
+  bila perangkat belum punya `sdn04_siswa`/`sdn04_nilai` sama sekali (perangkat
+  baru). Setelah itu ia tidak pernah menimpa apa pun.
+- Cadangan otomatis hanya dipulihkan pada perangkat baru yang belum punya kunci
+  data; bila `sdn04_siswa`/`sdn04_nilai` ada (termasuk berisi `[]`), tidak
+  dipulihkan.
+- Uji: `tools/t-delete.js` (hapus lewat UI → refresh → tetap kosong; perangkat
+  baru tetap dapat 151 siswa).
+
 ## Sinkron nilai antar perangkat
 
 Tab **⚙ Impor/Ekspor & Cadangan** punya kartu **🔄 Sinkron Nilai Antar Perangkat**:
