@@ -123,10 +123,12 @@ class EraporClient {
     const candidates = [];
     if (this.base) candidates.push(this.base);
     if (this.cfg.discover !== false) {
+      // Urut: port bawaan installer SD 2025.1 (8535) dulu, lalu 5732 (dokumentasi lama).
       candidates.push(
-        'https://localhost:5732', 'http://localhost:5732',
-        'https://localhost:8535', 'http://localhost:8535',
-        'https://127.0.0.1:5732', 'http://127.0.0.1:5732'
+        'http://localhost:8535', 'https://localhost:8535',
+        'http://localhost:5732', 'https://localhost:5732',
+        'http://127.0.0.1:8535', 'https://127.0.0.1:8535',
+        'http://127.0.0.1:5732', 'https://127.0.0.1:5732'
       );
     }
     const seen = new Set();

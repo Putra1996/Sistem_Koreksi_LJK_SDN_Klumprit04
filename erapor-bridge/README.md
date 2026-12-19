@@ -1,7 +1,7 @@
 # erapor-bridge — pengirim nilai otomatis ke e-Rapor SD 2025.1
 
 Bridge kecil (Node.js) yang dijalankan **di komputer yang sama dengan e-Rapor**
-(mis. `https://localhost:5732`). Halaman [Koreksi LJK SDN Klumprit 04](https://koreksi-ljk-sdn-klumprit-04.vercel.app)
+(mis. `http://localhost:8535`). Halaman [Koreksi LJK SDN Klumprit 04](https://koreksi-ljk-sdn-klumprit-04.vercel.app)
 mengirim nilai setelah tombol **Simpan Nilai** ditekan; bridge meneruskannya ke
 e-Rapor lewat alur resmi aplikasi: **login → Import Nilai Rapor → Download Format
 Nilai → isi (nilai + T/R) → unggah**. Tidak ada impor manual.
@@ -9,7 +9,7 @@ Nilai → isi (nilai + T/R) → unggah**. Tidak ada impor manual.
 ## Prasyarat
 
 - Node.js **18 atau lebih baru** di komputer e-Rapor (<https://nodejs.org>, versi LTS).
-- e-Rapor SD 2025.1 bisa dibuka dari komputer itu (mis. `https://localhost:5732`).
+- e-Rapor SD 2025.1 bisa dibuka dari komputer itu (mis. `http://localhost:8535`).
 - Akun e-Rapor untuk guru/wali kelas (atau administrator).
 
 ## Pemasangan (sekali saja)
@@ -26,7 +26,7 @@ Isi `config.json` yang penting:
 
 | Kunci | Isi |
 |---|---|
-| `eraporUrl` | Alamat e-Rapor, mis. `https://localhost:5732` (atau `http://localhost:8535` — lihat `discover`) |
+| `eraporUrl` | Alamat e-Rapor, default `http://localhost:8535` (port bawaan installer SD 2025.1; `https://localhost:5732` juga dicoba oleh `discover`) |
 | `username` / `password` | Akun e-Rapor (guru/wali kelas atau administrator) |
 | `sekolah` / `semester` | Teks persis seperti di dropdown login (opsional; opsi pertama dipakai bila kosong) |
 | `kelas` / `mapel` | Nilai awal pilihan kelas & mata pelajaran (bisa diatur dari aplikasi) |

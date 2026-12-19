@@ -42,7 +42,7 @@ function seedEraptor(over) {
 
 const PROBE_JSON = {
   ok: true,
-  base: 'https://localhost:5732',
+  base: 'http://localhost:8535',
   kelasList: ['Kelas 1', 'Kelas 2'],
   mapelList: ['Matematika', 'Bahasa Indonesia'],
   columns: ['NO', 'NISN', 'NAMA SISWA', 'NILAI RAPOR', 'TP 1', 'TP 2'],

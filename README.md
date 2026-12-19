@@ -218,7 +218,7 @@ butir bisa dirinci sampai bobot penuh.
 ## Nilai otomatis ke e-Rapor SD 2025.1
 
 Setelah nilai disimpan, data bisa langsung masuk **e-Rapor SD 2025.1**
-(mis. `https://localhost:5732` di komputer guru) **tanpa impor manual**.
+(mis. `http://localhost:8535` di komputer guru) **tanpa impor manual**.
 Cara kerjanya memakai alur resmi e-Rapor: *login → Import Nilai Rapor →
 Download Format Nilai → isi NILAI RAPOR + T/R per TP → unggah*; deskripsi
 capaian tertinggi/terendah digenerate e-Rapor seperti input manual.

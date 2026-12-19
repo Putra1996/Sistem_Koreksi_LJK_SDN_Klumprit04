@@ -2,7 +2,7 @@
   "host": "127.0.0.1",
   "port": 8787,
   "allowOrigin": "*",
-  "eraporUrl": "https://localhost:5732",
+  "eraporUrl": "http://localhost:8535",
   "discover": true,
   "username": "",
   "password": "",

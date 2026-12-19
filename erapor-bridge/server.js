@@ -19,8 +19,9 @@ const path = require('path');
 const http = require('http');
 const { EraporClient } = require('./erapor');
 
-// Sertifikat self-signed bawaan installer e-Rapor (https://localhost:5732)
-// ditolak Node secara default; bridge hanya bicara ke localhost, jadi longgarkan.
+// Installer e-Rapor kadang menyajikan https self-signed (localhost:8535/5732)
+// yang ditolak Node secara default; bridge hanya bicara ke localhost,
+// jadi longgarkan TLS untuk proses ini.
 if (process.env.NODE_TLS_REJECT_UNAUTHORIZED !== '1') {
   process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0';
 }
