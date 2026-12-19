@@ -20,6 +20,7 @@
   "dependencies": {
     "acorn": "^8.19.2",
     "acorn-walk": "^8.3.5",
-    "jsdom": "^31.3.0"
+    "jsdom": "^31.3.0",
+    "xlsx": "^0.18.5"
   }
 }

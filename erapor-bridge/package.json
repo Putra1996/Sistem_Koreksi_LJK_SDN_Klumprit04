@@ -1,0 +1,16 @@
+{
+  "name": "erapor-bridge",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Jembatan lokal: kirim nilai dari Koreksi LJK SDN Klumprit 04 ke e-Rapor SD 2025.1 secara otomatis (Import Nilai Rapor)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "xlsx": "^0.18.5"
+  }
+}

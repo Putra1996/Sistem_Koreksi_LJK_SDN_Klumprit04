@@ -1,3 +1,5 @@
 node_modules/
 tools/app.js
 tools/index.patched.html
+erapor-bridge/config.json
+erapor-bridge/node_modules/

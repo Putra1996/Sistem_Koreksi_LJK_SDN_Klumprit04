@@ -1,0 +1,15 @@
+{
+  "host": "127.0.0.1",
+  "port": 8787,
+  "allowOrigin": "*",
+  "eraporUrl": "https://localhost:5732",
+  "discover": true,
+  "username": "",
+  "password": "",
+  "sekolah": "",
+  "semester": "",
+  "kelas": "",
+  "mapel": "",
+  "tpMin": 70,
+  "timeoutMs": 20000
+}

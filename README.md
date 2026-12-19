@@ -215,6 +215,44 @@ Contoh: Kelas 4 diatur PG 25, uraian 5, bobot 4 → nilai maksimal
 skor dan kotak maksimal yang mengikuti bobot kelas tersebut, jadi skor tiap
 butir bisa dirinci sampai bobot penuh.
 
+## Nilai otomatis ke e-Rapor SD 2025.1
+
+Setelah nilai disimpan, data bisa langsung masuk **e-Rapor SD 2025.1**
+(mis. `https://localhost:5732` di komputer guru) **tanpa impor manual**.
+Cara kerjanya memakai alur resmi e-Rapor: *login → Import Nilai Rapor →
+Download Format Nilai → isi NILAI RAPOR + T/R per TP → unggah*; deskripsi
+capaian tertinggi/terendah digenerate e-Rapor seperti input manual.
+
+1. **Pasang bridge sekali** di komputer e-Rapor — ikuti
+   [`erapor-bridge/README.md`](erapor-bridge/README.md)
+   (butuh Node.js ≥ 18: `copy config.example.json config.json`, isi akun
+   e-Rapor, `npm install`, `node server.js`).
+2. Buka aplikasi → tab **⚙ Impor/Ekspor & Cadangan** → kartu
+   **🎓 e-Rapor SD 2025.1 — kirim nilai otomatis**:
+   * centang **Aktifkan pengiriman otomatis ke e-Rapor**,
+   * klik **🔍 Uji Koneksi e-Rapor** — daftar **kelas** & **mata pelajaran**
+     e-Rapor muncul di dropdown (hasil `GET /probe`), lalu pilih yang sesuai,
+   * atur **Ambang TP**: nilai ≥ ambang → kolom TP diisi `T`, selain itu `R`
+     (bawaan 70).
+3. Setiap **Simpan Nilai Siswa**, seluruh nilai kelas + mapel aktif dikirim ke
+   `POST http://localhost:8787/sync` berisi `{kelas, mapel, tpMin,
+   siswa:[{nisn, nama, nilai}]}`. Bridge mengisi format e-Rapor per NISN
+   (impor menimpa — kirim ulang aman) lalu menampilkan hasilnya sebagai toast
+   (`🎓 … otomatis masuk e-Rapor — n siswa terimpor`).
+
+Catatan:
+
+* **Bridge mati? Aplikasi tetap seperti biasa.** Nilai tersimpan lokal, hanya
+  muncul info `Bridge e-Rapor tidak aktif — nilai tetap tersimpan lokal`.
+  Sakelar default **MATI**, jadi pengguna yang tidak memakai e-Rapor tidak
+  terpengaruh sama sekali (nol panggilan jaringan).
+* Bridge hanya menjawab `Access-Control-Allow-Origin` +
+  `Access-Control-Allow-Private-Network` sehingga halaman https Vercel boleh
+  memanggil `http://localhost:8787` (Chrome/Edge/Firefox).
+* Kredensial e-Rapor disimpan di `config.json` komputer sekolah (git-ignored),
+  bukan di web. Uji dulu lewat <http://localhost:8787/probe> — kalau `ok:false`,
+  pesan `error` menjelaskan langkah mana yang perlu disesuaikan.
+
 ## Format penyimpanan jawaban
 
 Satu nomor = satu kolom, dipisah `-`:
